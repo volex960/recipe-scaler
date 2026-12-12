@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقياس المقادير — VIZORA</title>
+<meta name="description" content="مقياس المقادير: حوّل مقادير أي وصفة لعدد تكفي أكتر أو أقل، بالكوب والجرام والكسور.">
+<style>
+:root{--bg:#fbf6f1;--card:#fff;--ink:#241a12;--muted:#6d6055;--line:#eee2d6;--accent:#a8551f;--soft:#f8efe7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 40px}
+header h1{font-size:1.3rem;margin:0 0 4px}
+header p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:130px;resize:vertical;line-height:1.9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;background:var(--accent);color:#fff;min-height:44px}
+button.ghost{background:var(--soft);color:var(--accent)}
+.out{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;line-height:2;font-size:.95rem;min-height:60px}
+.factor{color:var(--accent);font-weight:700}
+.note{color:var(--muted);font-size:.78rem;margin:10px 0 0}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-cms="title">مقياس المقادير</h1>
+    <p data-cms="subtitle">حوّل مقادير الوصفة لأي عدد تكفي — بالكوب والجرام والكسور.</p>
+  </header>
+  <div class="ad-slot" data-slot="top"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="from">الوصفة الأصلية تكفي (أفراد)</label><input id="from" type="number" min="1" value="4"></div>
+      <div><label for="to">عايزها تكفي (أفراد)</label><input id="to" type="number" min="1" value="6"></div>
+    </div>
+    <div style="margin-top:10px">
+      <label for="ings">المقادير — سطر لكل مكوّن</label>
+      <textarea id="ings">دقيق - 2 كوب
+سكر - 1/2 كوب
+زبدة - 150 جرام
+بيض - 3
+لبن - 1 1/2 كوب</textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button id="go">احسب المقادير</button>
+      <button id="copy" class="ghost">نسخ النتيجة</button>
+    </div>
+    <p id="msg" class="note" hidden></p>
+  </div>
+
+  <div class="card">
+    <label>المقادير بعد التحويل <span class="factor" id="fac"></span></label>
+    <div class="out" id="out">—</div>
+  </div>
+
+  <p class="note" data-cms="note">التحويل رياضي بحت؛ لو الوصفة فيها بيض أو بيكنج بودر غيّر الكميات بحسّاسة، والفرن مش بيتحول بنفس النسبة.</p>
+  <div class="ad-slot" data-slot="bottom"></div>
+</div>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
